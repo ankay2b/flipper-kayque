@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo Flipper do Kayque 🎮</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #5de6de, #b58ecc);
+            color: #fff;
+            text-align: center;
+            padding: 50px;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            margin: 0 auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        select {
+            padding: 8px;
+            border-radius: 10px;
+            border: none;
+            margin-top: 5px;
+            font-size: 1em;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #resultado {
+            margin-top: 30px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎮 Jogo Flipper do Kayque</h1>
+    <p>Descubra o caminho da bolinha com base nas portas P, R e Q!</p>
+
+    <div class="container">
+        <label for="p">Porta P:</label>
+        <select id="p">
+            <option value="0">0</option>
+            <option value="1">1</option>
+        </select>
+
+        <label for="r">Porta R:</label>
+        <select id="r">
+            <option value="0">0</option>
+            <option value="1">1</option>
+        </select>
+
+        <label for="q">Porta Q:</label>
+        <select id="q">
+            <option value="0">0</option>
+            <option value="1">1</option>
+        </select>
+
+        <button onclick="calcularCaminho()">Ver caminho</button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <footer>
+        🧠 Projeto desenvolvido por <b>Kayque</b> — baseado no jogo Flipper da aula do Alura.
+    </footer>
+
+    <script>
+        function calcularCaminho() {
+            const P = parseInt(document.getElementById("p").value);
+            const R = parseInt(document.getElementById("r").value);
+            const Q = parseInt(document.getElementById("q").value);
+            let caminho = "";
+
+            if (P === 0) {
+                caminho = "C";
+            } else if (P === 1 && R === 1) {
+                caminho = "A";
+            } else if (P === 1 && R === 0) {
+                caminho = "B";
+            } else {
+                caminho = "Indefinido";
+            }
+
+            if (Q === 1) {
+                caminho += " + D";
+            }
+
+            document.getElementById("resultado").innerHTML = `🧩 Caminho final: <strong>${caminho}</strong>`;
+        }
+    </script>
+</body>
+</html>
